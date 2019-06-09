@@ -1,0 +1,78 @@
+# SmartContract
+
+Este projeto conta com três arquivos .zip.
+**SmartContract.zip**: Implementação da classe “Blockchain” utilizando a classe de contrato gerada pelo Web3j.
+**Exemplo.zip**: Exemplo de como utilizar a classe “Blockchain”.
+**libs.zip**: Libs necessárias para o funcionamento dos projetos.
+
+Para conseguirmos firmar um contrato e enviá-lo para uma Blockchain necessariamente precisamos de três itens, sendo eles: um endereço de uma rede que implemente uma Blockchain, uma carteira Ethereum, e um modelo de contrato.
+Abaixo veremos exemplos e formas de criar cada um dos itens necessários. É importante termos em mente que as formas descritas abaixo não são os únicos meios de se conseguir cada um dos três itens, contudo são os mais comuns e com o melhor custo benefício.
+
+
+## Rede Blockchain
+Para que possamos enviar nosso SmartContract para a Blockchain, precisamos de um endereço de uma Blockchain, para isso existem várias, publicas e privadas, pagas e gratuitas, inclusive podemos criar um servidor local para tal função. Em nosso exemplo vamos utilizar um site chamado Infura, que disponibiliza algumas redes e até alguns gráficos para análise de tráfico. Então, vamos ao passo a passo.
+1 – Acesse o site infura.io e crie um conta utilizando seu e-mail;
+2 – Acesso o dashboard da plataforma infura.io/dashboard onde haverá uma opção para criar um projeto;
+3 – Ao criar um projeto, haverá a possibilidade de selecionar o “ENDPOINT”, nesse caso utilizaremos a opção “ROPSTEN”;
+4 – Feito isso já é possível copiar o endereço da nossa Blockchain, que servirá futuramente para envio dos nossos contratos.
+
+
+## Carteira Ethereum
+É o endereço da carteira que servirá de remetente do contrato, também é dela que será debitado o valor das taxas de mineração provenientes do envio do contrato.
+Da mesma forma que a rede Blockchain, existem várias formas para adquirir uma carteira, porém é necessário que ela seja criada na mesma rede do Blockchain, nesse caso “ROPSTEN”, caso contrário a carteira não existirá dentro da rede.
+Outro detalhe muito importante é que iremos precisar da chave privada da carteira, e nem todos os sites disponibilizam essa informação, então antes de creditar valores na carteira criada, certifique-se que será possível verificar a chave privada da carteira, pois sem ela não conseguiremos enviar nosso contrato para a Blockchain.
+Para tal utilizaremos o MetaMask para criação da carteira e o Faucet para conseguir alguns créditos de Ether. Então vamos ao passo a passo.
+1 – Utilizando o Google Chrome, acesse o Chrome Web Store e instale a extensão MetaMask;
+ 
+2 – Acesse a extensão instalada e siga os passos para criação da carteira;
+IMPORTANTE! Na etapa de frase de backup, copie e salve a frase em algum outro lugar, pois ela será necessária no futuro.
+3 – Após a criação da carteira, selecione a mesma rede selecionada no Infura, neste caso “ROPSTEN”;
+ 
+
+4 – Ainda com o MetaMask aberto, acesse o Faucet para conseguir alguns créditos;
+5 – No Faucet, clique em “request 1 ether from faucet”, e confirme as solicitações que surgirão (esta etapa pode demorar alguns minutos, até que a transação seja minerada);
+6 – Tendo os créditos na carteira, clique em “Detalhes”, como mostrado na imagem acima e utilize a opção “Exportar Chave Privada”, informe a senha criada nos primeiros passos e copie a chave exibida, é esta chave que precisaremos futuramente.
+
+
+## Modelo de Contrato
+Para criar o modelo do contrato, precisaremos criar um script na linguagem “sol”. É possível personalizar o modelo de contrato de infinitas formas, porém utilizaremos um modelo bem simples que será disponibilizado abaixo.
+Utilizaremos a biblioteca Web3j para envio do contrato, esta biblioteca funciona em java, porém existe para várias outras linguagens, porém caso opte por outra linguagem, a geração da classe deve ser adaptada para a linguagem selecionada. Então, vamos ao passo a passo.
+
+1 – Acesse o site do Remix e cole o script abaixo;
+pragma solidity ^0.4.0;
+
+contract Hello
+{
+    string private valor = "hello world";
+    
+    function getValor() public returns(string)
+    {
+        return valor;
+    }
+    function setValor(string a) public returns(bool)
+    {
+        valor = a;
+        return true;
+    }
+}
+2 – Observe que o script exige a versão do compilador 0.4.0, então selecione esta opção no menu à direita;
+ 
+3 – Após compilar utilize a opção “ABI” para copiar o código, e crie um arquivo com o nome “SmartContract.abi”, com o conteúdo copiado, em uma pasta de sua preferência;
+4 – Utilize a opção “Bytecode” para copiar o código, e crie um arquivo com o nome “SmartContract.bin”, como conteúdo copiado, juntamente com o arquivo criado na etapa anterior;
+ 
+5 – Faça download do Web3j que servirá para gerar a nossa classe java do contrato (a partir desta etapa, adaptações devem ser feitas de acordo com a linguagem);
+6 – Descompacte o conteúdo do zip em um diretório de sua preferência, e através do cmd acesse a pasta “\web3j-4.3.0\bin”
+7 – Ainda no cmd, execute o comando:
+web3j.bat solidity generate --binFile=[diretorio_completo]\SmartContract.bin --abiFile=[diretorio_completo]\SmartContract.abi -o [diretorio_completo] -p SmartContract
+Substituindo “[diretorio_completo]” pelo diretório onde os arquivos .bin e .abi foram criados.
+Importante! O parâmetro “-o [diretorio_completo]” determina onde a classe será gerada.
+8 – Acesse a classe SmarContract.java gerada e altere o conteúdo da variável BINARY, deixando apenas o conteúdo do “object”, como no exemplo abaixo;
+Alterar isto:
+ 
+Para isto:
+ 
+
+Pronto, agora já temos todo o necessário para implementação dos contratos inteligentes.
+As lib’s necessárias para utilização da classe se encontram no arquivo libs.zip, juntamente com exemplos de códigos para implementação.
+
+Este tutorial foi baseado no projeto https://github.com/HenryNunes/EthereumTutorial
