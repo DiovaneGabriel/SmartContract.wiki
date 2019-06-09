@@ -12,7 +12,7 @@ Para conseguirmos firmar um contrato e enviá-lo para uma Blockchain necessariam
 
 Abaixo veremos exemplos e formas de criar cada um dos itens necessários. É importante termos em mente que as formas descritas abaixo não são os únicos meios de se conseguir cada um dos três itens, contudo são os mais comuns e com o melhor custo benefício.
 
-**Importante!** Os arquivos SmartContract.zip e Exemplos.zip, já possuem um modelo de contrato implementado, sendo assim, apenas a carteira e o endereço da rede são necessários.
+**Importante!** Os arquivos SmartContract.zip e Exemplos.zip, já possuem um modelo de contrato implementado, sendo assim, caso opte por usar um destes projetos como base, apenas a carteira e o endereço da rede são necessários.
 
 ## Rede Blockchain
 Para que possamos enviar nosso SmartContract para a Blockchain, precisamos de um endereço de uma Blockchain, para isso existem várias, publicas e privadas, pagas e gratuitas, inclusive podemos criar um servidor local para tal função. Em nosso exemplo vamos utilizar um site chamado Infura, que disponibiliza algumas redes e até alguns gráficos para análise de tráfico. Então, vamos ao passo a passo.
