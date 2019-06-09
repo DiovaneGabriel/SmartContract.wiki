@@ -23,19 +23,18 @@ Para que possamos enviar nosso SmartContract para a Blockchain, precisamos de um
 
 ## Carteira Ethereum
 É o endereço da carteira que servirá de remetente do contrato, também é dela que será debitado o valor das taxas de mineração provenientes do envio do contrato.
+
 Da mesma forma que a rede Blockchain, existem várias formas para adquirir uma carteira, porém é necessário que ela seja criada na mesma rede do Blockchain, nesse caso “ROPSTEN”, caso contrário a carteira não existirá dentro da rede.
 Outro detalhe muito importante é que iremos precisar da chave privada da carteira, e nem todos os sites disponibilizam essa informação, então antes de creditar valores na carteira criada, certifique-se que será possível verificar a chave privada da carteira, pois sem ela não conseguiremos enviar nosso contrato para a Blockchain.
-Para tal utilizaremos o MetaMask para criação da carteira e o Faucet para conseguir alguns créditos de Ether. Então vamos ao passo a passo.
-1 – Utilizando o Google Chrome, acesse o Chrome Web Store e instale a extensão MetaMask;
- 
-2 – Acesse a extensão instalada e siga os passos para criação da carteira;
-IMPORTANTE! Na etapa de frase de backup, copie e salve a frase em algum outro lugar, pois ela será necessária no futuro.
-3 – Após a criação da carteira, selecione a mesma rede selecionada no Infura, neste caso “ROPSTEN”;
- 
 
-4 – Ainda com o MetaMask aberto, acesse o Faucet para conseguir alguns créditos;
-5 – No Faucet, clique em “request 1 ether from faucet”, e confirme as solicitações que surgirão (esta etapa pode demorar alguns minutos, até que a transação seja minerada);
-6 – Tendo os créditos na carteira, clique em “Detalhes”, como mostrado na imagem acima e utilize a opção “Exportar Chave Privada”, informe a senha criada nos primeiros passos e copie a chave exibida, é esta chave que precisaremos futuramente.
+Para tal utilizaremos o MetaMask para criação da carteira e o Faucet para conseguir alguns créditos de Ether. Então vamos ao passo a passo.
+1. Utilizando o Google Chrome, acesse o Chrome Web Store e instale a extensão MetaMask; 
+2. Acesse a extensão instalada e siga os passos para criação da carteira;
+IMPORTANTE! Na etapa de frase de backup, copie e salve a frase em algum outro lugar, pois ela será necessária no futuro.
+3. Após a criação da carteira, selecione a mesma rede selecionada no Infura, neste caso “ROPSTEN”;
+4. Ainda com o MetaMask aberto, acesse o Faucet para conseguir alguns créditos;
+5. No Faucet, clique em “request 1 ether from faucet”, e confirme as solicitações que surgirão (esta etapa pode demorar alguns minutos, até que a transação seja minerada);
+6. Tendo os créditos na carteira, clique em “Detalhes”, como mostrado na imagem acima e utilize a opção “Exportar Chave Privada”, informe a senha criada nos primeiros passos e copie a chave exibida, é esta chave que precisaremos futuramente.
 
 
 ## Modelo de Contrato
