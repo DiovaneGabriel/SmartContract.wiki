@@ -15,7 +15,7 @@ Abaixo veremos exemplos e formas de criar cada um dos itens necessários. É imp
 **Importante!** Os arquivos SmartContract.zip e Exemplos.zip, já possuem um modelo de contrato implementado, sendo assim, caso opte por usar um destes projetos como base, apenas a carteira e o endereço da rede são necessários.
 
 ## Rede Blockchain
-Para que possamos enviar nosso SmartContract para a Blockchain, precisamos de um endereço de uma Blockchain, para isso existem várias, publicas e privadas, pagas e gratuitas, inclusive podemos criar um servidor local para tal função. Em nosso exemplo vamos utilizar um site chamado Infura, que disponibiliza algumas redes e até alguns gráficos para análise de tráfico. Então, vamos ao passo a passo.
+Para que possamos enviar nosso SmartContract para a Blockchain, precisamos de um endereço de uma Blockchain, para isso existem várias, públicas e privadas, pagas e gratuitas, inclusive podemos criar um servidor local para tal função. Em nosso exemplo vamos utilizar um site chamado Infura, que disponibiliza algumas redes e até alguns gráficos para análise de tráfego. Então, vamos ao passo a passo.
 1. Acesse o site [infura.io](https://infura.io/) e crie um conta utilizando seu e-mail;
 2. Acesso o [dashboard](https://infura.io/dashboard) da plataforma onde haverá uma opção para criar um projeto;
 3. Ao criar um projeto, haverá a possibilidade de selecionar o “ENDPOINT”, nesse caso utilizaremos a opção “ROPSTEN”;
