@@ -12,6 +12,7 @@ Para conseguirmos firmar um contrato e enviá-lo para uma Blockchain necessariam
 
 Abaixo veremos exemplos e formas de criar cada um dos itens necessários. É importante termos em mente que as formas descritas abaixo não são os únicos meios de se conseguir cada um dos três itens, contudo são os mais comuns e com o melhor custo benefício.
 
+**Importante!** Os arquivos SmartContract.zip e Exemplos.zip, já possuem um modelo de contrato implementado, sendo assim, apenas a carteira e o endereço da rede são necessários.
 
 ## Rede Blockchain
 Para que possamos enviar nosso SmartContract para a Blockchain, precisamos de um endereço de uma Blockchain, para isso existem várias, publicas e privadas, pagas e gratuitas, inclusive podemos criar um servidor local para tal função. Em nosso exemplo vamos utilizar um site chamado Infura, que disponibiliza algumas redes e até alguns gráficos para análise de tráfico. Então, vamos ao passo a passo.
@@ -41,35 +42,36 @@ IMPORTANTE! Na etapa de frase de backup, copie e salve a frase em algum outro lu
 Para criar o modelo do contrato, precisaremos criar um script na linguagem “sol”. É possível personalizar o modelo de contrato de infinitas formas, porém utilizaremos um modelo bem simples que será disponibilizado abaixo.
 Utilizaremos a biblioteca Web3j para envio do contrato, esta biblioteca funciona em java, porém existe para várias outras linguagens, porém caso opte por outra linguagem, a geração da classe deve ser adaptada para a linguagem selecionada. Então, vamos ao passo a passo.
 
-1 – Acesse o site do Remix e cole o script abaixo;
-`pragma solidity ^0.4.0;`
+1. Acesse o site do Remix e cole o script abaixo;
 
-`contract Hello`
-`{`
-    `string private valor = "hello world";`
-    
-    `function getValor() public returns(string)`
-    `{`
-        `return valor;`
-    `}`
-    `function setValor(string a) public returns(bool)`
-    `{`
-        `valor = a;`
-        `return true;`
-    `}`
-`}`
-2 – Observe que o script exige a versão do compilador 0.4.0, então selecione esta opção no menu à direita;
- 
-3 – Após compilar utilize a opção “ABI” para copiar o código, e crie um arquivo com o nome “SmartContract.abi”, com o conteúdo copiado, em uma pasta de sua preferência;
-4 – Utilize a opção “Bytecode” para copiar o código, e crie um arquivo com o nome “SmartContract.bin”, como conteúdo copiado, juntamente com o arquivo criado na etapa anterior;
- 
-5 – Faça download do Web3j que servirá para gerar a nossa classe java do contrato (a partir desta etapa, adaptações devem ser feitas de acordo com a linguagem);
-6 – Descompacte o conteúdo do zip em um diretório de sua preferência, e através do cmd acesse a pasta “\web3j-4.3.0\bin”
-7 – Ainda no cmd, execute o comando:
-`web3j.bat solidity generate --binFile=[diretorio_completo]\SmartContract.bin --abiFile=[diretorio_completo]\SmartContract.abi -o [diretorio_completo] -p SmartContract`
-Substituindo “[diretorio_completo]” pelo diretório onde os arquivos .bin e .abi foram criados.
+> pragma solidity ^0.4.0;
+>
+> contract Hello
+> {
+>     string private valor = "hello world";
+>     
+>     function getValor() public returns(string)
+>     {
+>         return valor;
+>     }
+>     function setValor(string a) public returns(bool)
+>     {
+>         valor = a;
+>         return true;
+>     }
+> }
+
+2. Observe que o script exige a versão do compilador 0.4.0, então selecione esta opção no menu à direita;
+3. Após compilar utilize a opção “ABI” para copiar o código, e crie um arquivo com o nome “SmartContract.abi”, com o conteúdo copiado, em uma pasta de sua preferência;
+4. Utilize a opção “Bytecode” para copiar o código, e crie um arquivo com o nome “SmartContract.bin”, como conteúdo copiado, juntamente com o arquivo criado na etapa anterior;
+5. Faça download do Web3j que servirá para gerar a nossa classe java do contrato (a partir desta etapa, adaptações devem ser feitas de acordo com a linguagem);
+6. Descompacte o conteúdo do zip em um diretório de sua preferência, e através do cmd acesse a pasta “\web3j-4.3.0\bin”
+7. Ainda no cmd, execute o comando:
+> web3j.bat solidity generate --binFile=[diretorio_completo]\SmartContract.bin --abiFile=[diretorio_completo]\SmartContract.abi -o [diretorio_completo] -p SmartContract
+
+Substituindo `[diretorio_completo]` pelo diretório onde os arquivos .bin e .abi foram criados.
 Importante! O parâmetro `-o [diretorio_completo]` determina onde a classe será gerada.
-8 – Acesse a classe SmarContract.java gerada e altere o conteúdo da variável BINARY, deixando apenas o conteúdo do “object”, como no exemplo abaixo;
+8. Acesse a classe SmarContract.java gerada e altere o conteúdo da variável BINARY, deixando apenas o conteúdo do “object”, como no exemplo abaixo;
 Alterar isto:
  
 Para isto:
