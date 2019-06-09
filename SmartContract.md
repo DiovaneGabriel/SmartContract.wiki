@@ -39,22 +39,22 @@ Para criar o modelo do contrato, precisaremos criar um script na linguagem “so
 Utilizaremos a biblioteca Web3j para envio do contrato, esta biblioteca funciona em java, porém existe para várias outras linguagens, porém caso opte por outra linguagem, a geração da classe deve ser adaptada para a linguagem selecionada. Então, vamos ao passo a passo.
 
 1 – Acesse o site do Remix e cole o script abaixo;
-pragma solidity ^0.4.0;
+`pragma solidity ^0.4.0;`
 
-contract Hello
-{
-    string private valor = "hello world";
+`contract Hello`
+`{`
+    `string private valor = "hello world";`
     
-    function getValor() public returns(string)
-    {
-        return valor;
-    }
-    function setValor(string a) public returns(bool)
-    {
-        valor = a;
-        return true;
-    }
-}
+    `function getValor() public returns(string)`
+    `{`
+        `return valor;`
+    `}`
+    `function setValor(string a) public returns(bool)`
+    `{`
+        `valor = a;`
+        `return true;`
+    `}`
+`}`
 2 – Observe que o script exige a versão do compilador 0.4.0, então selecione esta opção no menu à direita;
  
 3 – Após compilar utilize a opção “ABI” para copiar o código, e crie um arquivo com o nome “SmartContract.abi”, com o conteúdo copiado, em uma pasta de sua preferência;
@@ -63,9 +63,9 @@ contract Hello
 5 – Faça download do Web3j que servirá para gerar a nossa classe java do contrato (a partir desta etapa, adaptações devem ser feitas de acordo com a linguagem);
 6 – Descompacte o conteúdo do zip em um diretório de sua preferência, e através do cmd acesse a pasta “\web3j-4.3.0\bin”
 7 – Ainda no cmd, execute o comando:
-web3j.bat solidity generate --binFile=[diretorio_completo]\SmartContract.bin --abiFile=[diretorio_completo]\SmartContract.abi -o [diretorio_completo] -p SmartContract
+`web3j.bat solidity generate --binFile=[diretorio_completo]\SmartContract.bin --abiFile=[diretorio_completo]\SmartContract.abi -o [diretorio_completo] -p SmartContract`
 Substituindo “[diretorio_completo]” pelo diretório onde os arquivos .bin e .abi foram criados.
-Importante! O parâmetro “-o [diretorio_completo]” determina onde a classe será gerada.
+Importante! O parâmetro `-o [diretorio_completo]` determina onde a classe será gerada.
 8 – Acesse a classe SmarContract.java gerada e altere o conteúdo da variável BINARY, deixando apenas o conteúdo do “object”, como no exemplo abaixo;
 Alterar isto:
  
