@@ -1,20 +1,24 @@
 # SmartContract
 
 Este projeto conta com três arquivos .zip.
+
 **SmartContract.zip**: Implementação da classe “Blockchain” utilizando a classe de contrato gerada pelo Web3j.
+
 **Exemplo.zip**: Exemplo de como utilizar a classe “Blockchain”.
+
 **libs.zip**: Libs necessárias para o funcionamento dos projetos.
 
 Para conseguirmos firmar um contrato e enviá-lo para uma Blockchain necessariamente precisamos de três itens, sendo eles: um endereço de uma rede que implemente uma Blockchain, uma carteira Ethereum, e um modelo de contrato.
+
 Abaixo veremos exemplos e formas de criar cada um dos itens necessários. É importante termos em mente que as formas descritas abaixo não são os únicos meios de se conseguir cada um dos três itens, contudo são os mais comuns e com o melhor custo benefício.
 
 
 ## Rede Blockchain
 Para que possamos enviar nosso SmartContract para a Blockchain, precisamos de um endereço de uma Blockchain, para isso existem várias, publicas e privadas, pagas e gratuitas, inclusive podemos criar um servidor local para tal função. Em nosso exemplo vamos utilizar um site chamado Infura, que disponibiliza algumas redes e até alguns gráficos para análise de tráfico. Então, vamos ao passo a passo.
-1 – Acesse o site infura.io e crie um conta utilizando seu e-mail;
-2 – Acesso o dashboard da plataforma infura.io/dashboard onde haverá uma opção para criar um projeto;
-3 – Ao criar um projeto, haverá a possibilidade de selecionar o “ENDPOINT”, nesse caso utilizaremos a opção “ROPSTEN”;
-4 – Feito isso já é possível copiar o endereço da nossa Blockchain, que servirá futuramente para envio dos nossos contratos.
+1. Acesse o site [infura.io](https://infura.io/) e crie um conta utilizando seu e-mail;
+2. Acesso o [dashboard](https://infura.io/dashboard) da plataforma onde haverá uma opção para criar um projeto;
+3. Ao criar um projeto, haverá a possibilidade de selecionar o “ENDPOINT”, nesse caso utilizaremos a opção “ROPSTEN”;
+4. Feito isso já é possível copiar o endereço da nossa Blockchain, que servirá futuramente para envio dos nossos contratos.
 
 
 ## Carteira Ethereum
