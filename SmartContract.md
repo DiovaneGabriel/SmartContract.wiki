@@ -84,7 +84,7 @@ Então, vamos ao passo a passo.
 ![](https://i.ibb.co/QKfyQVf/remix-2.png)
 
 5. Faça download do [Web3j](https://github-production-release-asset-2e65be.s3.amazonaws.com/67328052/363b3e80-723b-11e9-97de-2c808160e444?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIWNJYAX4CSVEH53A%2F20190609%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20190609T210215Z&X-Amz-Expires=300&X-Amz-Signature=1f9bbf418f40da9002fa2fe3f03f81f64f517bd84ae7e3ff43b5ec81212825d7&X-Amz-SignedHeaders=host&actor_id=0&response-content-disposition=attachment%3B%20filename%3Dweb3j-4.3.0.zip&response-content-type=application%2Foctet-stream) que servirá para gerar a nossa classe java do contrato (a partir desta etapa, adaptações devem ser feitas de acordo com a linguagem);
-6. Descompacte o conteúdo do zip em um diretório de sua preferência, e através do cmd acesse a pasta “\web3j-4.3.0\bin”
+6. Descompacte o conteúdo do zip em um diretório de sua preferência, e através do cmd acesse a pasta “\web3j-4.3.0\bin”;
 7. Ainda no cmd, execute o comando:
 
 `web3j.bat solidity generate --binFile=[diretorio_completo]\SmartContract.bin --abiFile=[diretorio_completo]\SmartContract.abi -o [diretorio_completo] -p SmartContract`
